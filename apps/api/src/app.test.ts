@@ -25,6 +25,13 @@ afterAll(() => pool.end());
 
 const novo = (nome = 'Fulano da Silva', email = 'fulano@email.com') => ({ nome, email, senha: 'senha-de-teste' });
 
+describe('cabeçalhos', () => {
+  it('deixa o navegador carregar o vídeo do YouTube da página inicial', async () => {
+    const r = await request(app).get('/api/saude');
+    expect(r.headers['content-security-policy']).toContain('frame-src https://www.youtube-nocookie.com');
+  });
+});
+
 describe('cadastro e sessão', () => {
   it('rejeita dados inválidos com mensagens por campo', async () => {
     const r = await request(app).post('/api/auth/cadastro').send({ nome: 'A', email: 'x', senha: '1' });

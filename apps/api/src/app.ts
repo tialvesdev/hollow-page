@@ -22,6 +22,8 @@ export function criarApp(storage: Storage = criarStorage()) {
           'img-src': ["'self'", 'data:', 'blob:', ...(config.S3_PUBLIC_URL ? [new URL(config.S3_PUBLIC_URL).origin] : [])],
           'font-src': ["'self'", 'https://fonts.gstatic.com'],
           'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+          // o vídeo de fundo da página inicial é um player do YouTube
+          'frame-src': ['https://www.youtube-nocookie.com'],
         },
       },
     }),
